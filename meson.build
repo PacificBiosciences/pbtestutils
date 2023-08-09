@@ -10,6 +10,8 @@ project(
 #########
 
 subdir('clangformat')
+subdir('cram')
+
 ###################
 # Dependency info #
 ###################
