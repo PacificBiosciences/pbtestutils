@@ -5,6 +5,11 @@ project(
   license : 'BSD-3',
   meson_version : '>= 0.57.0')
 
+#########
+# Tests #
+#########
+
+subdir('clangformat')
 ###################
 # Dependency info #
 ###################
