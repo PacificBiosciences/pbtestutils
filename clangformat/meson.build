@@ -3,6 +3,6 @@ test(
   'clang formatting check',
   clang_formatter,
   args : [
-    '--all'],
-  workdir : meson.project_source_root(),
+    meson.global_source_root()
+  ],
   timeout : 36000)

@@ -4,14 +4,20 @@
 
 PLATFORM=$(uname)
 TOOLSPATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-CLANGFORMAT="${TOOLSPATH}/${PLATFORM}/clang-format -style=file"
+CLANGFORMAT="${TOOLSPATH}/${PLATFORM}/clang-format"
+WORKDIR=${1:-$PWD}
 
-pushd "$TOOLSPATH/../../.." > /dev/null
 CHECK_DIRS=()
-for DIR in "include" "src" "tests/unit"; do [ -d "$TOOLSPATH/../../../$DIR" ] && CHECK_DIRS+=("$DIR") ; done
+for DIR in "${WORKDIR}/include" "${WORKDIR}/src" "${WORKDIR}/tests/src" "${WORKDIR}/tests/unit" "${WORKDIR}/tools"
+do
+    if [ -d "${DIR}" ]
+    then
+        CHECK_DIRS+=("$DIR")
+    fi
+done
+
 find ${CHECK_DIRS[@]} \
-    \( -name '*.cpp' -o -name '*.h' -o -name '*.cu' -o -name '*.cuh' -o -name '*.hpp' -name '*.cpp.in' -o -name '*.h.in' -o -name '*.hpp.in' \) \
-    -not -name pugi* -not -name json.hpp -not -path '*/third-party/*' \
+    \( -name '*.cpp' -o -name '*.h' -o -name '*.cu' -o -name '*.cuh' -o -name '*.hpp' -o -name '*.cpp.in' -o -name '*.h.in' -o -name '*.hpp.in' \) \
+    -not -name 'pugi*' -not -name json.hpp -not -path '*/third-party/*' \
     -print0 \
-    | xargs -n1 -0 ${CLANGFORMAT} -i
-popd > /dev/null
+    | xargs -n1 -0 ${CLANGFORMAT} --style=file:${TOOLSPATH}/.clang-format -i
