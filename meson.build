@@ -3,7 +3,7 @@ project(
   [],
   version : '0.0.99',
   license : 'BSD-3',
-  meson_version : '>= 0.57.0')
+  meson_version : '>= 0.58.0')
 
 #########
 # Tests #
