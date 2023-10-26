@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # if we have cram already, use that
-if [[ -x "$(which cram)" ]]; then
+if [[ -x $(command -v cram) ]]; then
     exec cram "$@"
 fi
 
