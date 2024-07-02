@@ -1,17 +1,24 @@
 BasedOnStyle: Google
 BreakBeforeBraces: Mozilla
 
-AllowShortLoopsOnASingleLine: false
 AccessModifierOffset: -4
+AllowShortLoopsOnASingleLine: false
 BreakConstructorInitializersBeforeComma: true
 ColumnLimit: 100
-IndentWidth: 4
-PointerAlignment: Left
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
 DerivePointerAlignment: false
-TabWidth: 4
-
-ReflowComments: false  # protect ASCII art in comments
-KeepEmptyLinesAtTheStartOfBlocks: true
-
+FixNamespaceComments: true
 IncludeBlocks: Preserve
 IndentExternBlock: NoIndent
+IndentWidth: 4
+InsertNewlineAtEOF: true
+KeepEmptyLinesAtEOF: false
+KeepEmptyLinesAtTheStartOfBlocks: false
+LineEnding: LF
+PointerAlignment: Left
+ReferenceAlignment: Left
+ReflowComments: false  # protect ASCII art in comments
+SeparateDefinitionBlocks: Always
+SpacesInAngles: Never
+Standard: c++20
+TabWidth: 4
