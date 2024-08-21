@@ -20,17 +20,19 @@ do
     fi
 done
 
-find ${CHECK_DIRS[@]} \
+CLANGFORMAT_OUTPUT=$(find ${CHECK_DIRS[@]} \
     \( -name '*.cpp' -o -name '*.h' -o -name '*.cu' -o -name '*.cuh' -o -name '*.hpp' -o -name '*.h.in' -o -name '*.hpp.in' -o -name '*.cpp.in' \) \
     -not -name 'pugi*' -not -name 'json.hpp' -not -path '*/third-party/*' \
     -print0 \
-| xargs -n1 -0 ${CLANGFORMAT} --dry-run --Werror --style=file:${TOOLSPATH}/.clang-format
+| xargs -n1 -0 ${CLANGFORMAT} --dry-run --Werror --style=file:${TOOLSPATH}/.clang-format 2>&1)
 
 if [ $? -ne 0 ]
 then
     echo "***********************************************************************"
     echo "Code needs formatting!  Please use 'subprojects/pbtestutils/format-all'"
     echo "***********************************************************************"
+    echo
+    echo "${CLANGFORMAT_OUTPUT}" | head -n10
     exit 1
 else
     echo "Formatting looks good!"
