@@ -16,8 +16,16 @@ do
     fi
 done
 
-find ${CHECK_DIRS[@]} \
-    \( -name '*.cpp' -o -name '*.h' -o -name '*.cu' -o -name '*.cuh' -o -name '*.hpp' -o -name '*.cpp.in' -o -name '*.h.in' -o -name '*.hpp.in' \) \
-    -not -name 'pugi*' -not -name json.hpp -not -path '*/third-party/*' \
-    -print0 \
-    | xargs -n1 -0 ${CLANGFORMAT} --style=file:${TOOLSPATH}/.clang-format -i
+find ${CHECK_DIRS[@]} \( \
+    -name '*.cpp' -o \
+    -name '*.cpp.in' -o \
+    -name '*.cu' -o \
+    -name '*.cuh' -o \
+    -name '*.h' -o \
+    -name '*.h.in' -o \
+    -name '*.hpp' -o \
+    -name '*.hpp.in' \) \
+    -not -name 'SFPA.h' \
+    -not -path '*/fpga/src_pers/*' \
+    -not -path '*/third-party/*' \
+    -print0 | xargs -n1 -0 ${CLANGFORMAT} --style=file:${TOOLSPATH}/.clang-format -i
