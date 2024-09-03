@@ -20,6 +20,11 @@ do
     fi
 done
 
+if [[ ${#CHECK_DIRS[@]} -eq 0 ]]
+then
+    CHECK_DIRS=("$WORKDIR")
+fi
+
 CLANGFORMAT_OUTPUT=$(find ${CHECK_DIRS[@]} \( \
     -name '*.cpp' -o \
     -name '*.cpp.in' -o \
