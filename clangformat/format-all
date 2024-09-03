@@ -10,7 +10,7 @@ WORKDIR=${1:-$PWD}
 CHECK_DIRS=()
 for DIR in "${WORKDIR}/include" "${WORKDIR}/src" "${WORKDIR}/tests/src" "${WORKDIR}/tests/unit" "${WORKDIR}/tools"
 do
-    if [ -d "${DIR}" ]
+    if [[ -d "${DIR}" ]]
     then
         CHECK_DIRS+=("$DIR")
     fi
