@@ -8,16 +8,13 @@ CLANGFORMAT="${TOOLSPATH}/${PLATFORM}/clang-format"
 WORKDIR=${1:-$PWD}
 
 CHECK_DIRS=()
-for DIR in "${WORKDIR}/include" "${WORKDIR}/src" "${WORKDIR}/tests/src" "${WORKDIR}/tests/unit" "${WORKDIR}/tools"
-do
-    if [[ -d "${DIR}" ]]
-    then
+for DIR in "${WORKDIR}/include" "${WORKDIR}/src" "${WORKDIR}/tests/src" "${WORKDIR}/tests/unit" "${WORKDIR}/tools"; do
+    if [[ -d "${DIR}" ]]; then
         CHECK_DIRS+=("$DIR")
     fi
 done
 
-if [[ ${#CHECK_DIRS[@]} -eq 0 ]]
-then
+if [[ ${#CHECK_DIRS[@]} -eq 0 ]]; then
     CHECK_DIRS=("$WORKDIR")
 fi
 
