@@ -28,6 +28,10 @@ find ${CHECK_DIRS[@]} \( \
     -name '*.hpp' -o \
     -name '*.hpp.in' \) \
     -not -name 'SFPA.h' \
+    -not -path '*/build*/*' \
+    -not -path '*/depcache/*' \
+    -not -path '*/fpga/grablibs/*' \
+    -not -path '*/fpga/ht_*/*' \
     -not -path '*/fpga/src_pers/*' \
     -not -path '*/third-party/*' \
     -print0 | xargs -n1 -0 ${CLANGFORMAT} --style=file:${TOOLSPATH}/.clang-format -i
