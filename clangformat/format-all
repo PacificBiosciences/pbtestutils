@@ -33,5 +33,6 @@ find ${CHECK_DIRS[@]} \( \
     -not -path '*/fpga/grablibs/*' \
     -not -path '*/fpga/ht_*/*' \
     -not -path '*/fpga/src_pers/*' \
+    -not -path '*/subprojects/*' \
     -not -path '*/third-party/*' \
     -print0 | xargs -n1 -0 ${CLANGFORMAT} --style=file:${TOOLSPATH}/.clang-format -i
