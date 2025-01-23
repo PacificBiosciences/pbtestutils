@@ -1,1 +1,1 @@
-cram_script = find_program('cram', required : true)
+cram_script = find_program('cram', required: true)

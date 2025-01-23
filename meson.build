@@ -1,9 +1,10 @@
 project(
-  'PBTESTUTILS',
-  [],
-  version : '0.0.99',
-  license : 'BSD-3',
-  meson_version : '>= 0.58.0')
+    'PBTESTUTILS',
+    [],
+    version: '0.0.99',
+    license: 'BSD-3',
+    meson_version: '>= 0.58.0',
+)
 
 #########
 # Tests #
@@ -17,12 +18,12 @@ subdir('cram')
 ###################
 
 if (not meson.is_subproject())
-  import('pkgconfig').generate(
-    version : meson.project_version(),
-    name : 'pbtestutils',
-    filebase : 'pbtestutils',
-    description : 'PacBio clang-format bundle.')
+    import('pkgconfig').generate(
+        version: meson.project_version(),
+        name: 'pbtestutils',
+        filebase: 'pbtestutils',
+        description: 'PacBio clang-format bundle.',
+    )
 endif
 
-pbtestutils_dep = declare_dependency(
-  version : meson.project_version())
+pbtestutils_dep = declare_dependency(version: meson.project_version())
