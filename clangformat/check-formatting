@@ -11,14 +11,15 @@ TOOLSPATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 CLANGFORMAT="${TOOLSPATH}/${PLATFORM}/clang-format"
 
 CHECK_DIRS=()
-for DIR in "${WORKDIR}/include" "${WORKDIR}/src" "${WORKDIR}/tests/src" "${WORKDIR}/tests/unit" "${WORKDIR}/tools"; do
+for DIR in "${WORKDIR}/include" "${WORKDIR}/src" "${WORKDIR}/tests/unit"; do
     if [[ -d "${DIR}" ]]; then
         CHECK_DIRS+=("$DIR")
     fi
 done
 
 if [[ ${#CHECK_DIRS[@]} -eq 0 ]]; then
-    CHECK_DIRS=("$WORKDIR")
+    echo "Could not find one of include/, src/ or tests/unit/"
+    exit 1
 fi
 
 CLANGFORMAT_OUTPUT=$(find ${CHECK_DIRS[@]} \( \
@@ -31,13 +32,9 @@ CLANGFORMAT_OUTPUT=$(find ${CHECK_DIRS[@]} \( \
     -name '*.hpp' -o \
     -name '*.hpp.in' \) \
     -not -name 'SFPA.h' \
-    -not -path '*/build*/*' \
-    -not -path '*/depcache/*' \
     -not -path '*/fpga/grablibs/*' \
     -not -path '*/fpga/ht_*/*' \
     -not -path '*/fpga/src_pers/*' \
-    -not -path '*/subprojects/*' \
-    -not -path '*/third-party/*' \
     -print0 | xargs -n1 -0 ${CLANGFORMAT} --dry-run --Werror --style=file:${TOOLSPATH}/.clang-format 2>&1)
 
 if [[ $? -ne 0 ]]; then
