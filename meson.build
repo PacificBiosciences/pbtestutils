@@ -1,7 +1,7 @@
 project(
     'PBTESTUTILS',
     [],
-    version: '0.0.99',
+    version: '26.0.99',
     license: 'BSD-3',
     meson_version: '>= 0.58.0',
 )
